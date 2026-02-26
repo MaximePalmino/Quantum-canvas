@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ── Custom properties ──────────────────────────────────────── */
+:root {
+  --bg-deep:          #020408;
+  --glass-bg:         rgba(255, 255, 255, 0.04);
+  --glass-border:     rgba(255, 255, 255, 0.08);
+  --glass-blur:       20px;
+  --accent-blue:      #1e90ff;
+  --accent-red:       #ff2d2d;
+  --accent-teal:      #00ffcc;
+  --accent-orange:    #ff8c00;
+  --accent-gold:      #ffd700;
+  --text-primary:     rgba(255, 255, 255, 0.85);
+  --text-secondary:   rgba(255, 255, 255, 0.40);
+  --text-muted:       rgba(255, 255, 255, 0.20);
+
+  /* element block colors for periodic table */
+  --block-s:   rgba(30,  144, 255, 0.25);
+  --block-p:   rgba(0,   255, 204, 0.18);
+  --block-d:   rgba(255, 140,   0, 0.18);
+  --block-f:   rgba(255,  45,  45, 0.18);
+}
+
+/* ── Base reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glassmorphism utility classes ──────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ── Custom scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: rgba(30, 144, 255, 0.35);
+  color: #fff;
+}
+
+/* ── Transition overlay ─────────────────────────────────────── */
+#transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-deep);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ── Canvas full-bleed ──────────────────────────────────────── */
+canvas {
+  display: block;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 6px #00ffcc; }
+  50%       { opacity: 0.4; box-shadow: 0 0 2px #00ffcc; }
+}
